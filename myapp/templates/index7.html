@@ -1,0 +1,217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f1f5f9;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #0f172a;
+        }
+        .message {
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        .section {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        th {
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        td {
+            color: #334155;
+        }
+        .no-data {
+            text-align: center;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            font-style: italic;
+            color: #64748b;
+        }
+        .back-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .back-links a {
+            display: inline-block;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: white;
+            background: #0f172a;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        .back-links a:hover {
+            background: #1e293b;
+        }
+        .submit-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Completed Submission Summary</h1>
+
+        {% if success_message %}
+            <div class="message">{{ success_message }}</div>
+        {% endif %}
+
+        <div class="section">
+            <h2>Personal Information</h2>
+            {% if personal_info %}
+                <table>
+                    <tbody>
+                        <tr><th>First Name</th><td>{{ personal_info.first_name }}</td></tr>
+                        <tr><th>Last Name</th><td>{{ personal_info.last_name }}</td></tr>
+                        <tr><th>Father's First Name</th><td>{{ personal_info.fathers_first_name }}</td></tr>
+                        <tr><th>Father's Last Name</th><td>{{ personal_info.fathers_last_name }}</td></tr>
+                        <tr><th>Mother's First Name</th><td>{{ personal_info.mothers_first_name }}</td></tr>
+                        <tr><th>Mother's Last Name</th><td>{{ personal_info.mothers_last_name }}</td></tr>
+                        <tr><th>Date of Birth</th><td>{{ personal_info.date_of_birth }}</td></tr>
+                        <tr><th>Gender</th><td>{{ personal_info.gender }}</td></tr>
+                        <tr><th>Residential Address</th><td>{{ personal_info.residential_address }}</td></tr>
+                        <tr><th>City</th><td>{{ personal_info.city }}</td></tr>
+                        <tr><th>State</th><td>{{ personal_info.state }}</td></tr>
+                        <tr><th>Zip Code</th><td>{{ personal_info.zip_code }}</td></tr>
+                        <tr><th>Region</th><td>{{ personal_info.region }}</td></tr>
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-data">No personal information submitted yet.</div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Bank Account Information</h2>
+            {% if bank_info %}
+                <table>
+                    <tbody>
+                        <tr><th>First Name</th><td>{{ bank_info.first_name }}</td></tr>
+                        <tr><th>Last Name</th><td>{{ bank_info.last_name }}</td></tr>
+                        <tr><th>Father's First Name</th><td>{{ bank_info.fathers_first_name }}</td></tr>
+                        <tr><th>Father's Last Name</th><td>{{ bank_info.fathers_last_name }}</td></tr>
+                        <tr><th>Mother's First Name</th><td>{{ bank_info.mothers_first_name }}</td></tr>
+                        <tr><th>Mother's Last Name</th><td>{{ bank_info.mothers_last_name }}</td></tr>
+                        <tr><th>Date of Birth</th><td>{{ bank_info.date_of_birth }}</td></tr>
+                        <tr><th>Gender</th><td>{{ bank_info.gender }}</td></tr>
+                        <tr><th>Residential Address</th><td>{{ bank_info.residential_address }}</td></tr>
+                        <tr><th>City</th><td>{{ bank_info.city }}</td></tr>
+                        <tr><th>Region</th><td>{{ bank_info.region }}</td></tr>
+                        <tr><th>Zip Code</th><td>{{ bank_info.zip_code }}</td></tr>
+                        <tr><th>Phone</th><td>{{ bank_info.phone }}</td></tr>
+                        <tr><th>Email</th><td>{{ bank_info.email }}</td></tr>
+                        <tr><th>Bank Name</th><td>{{ bank_info.name_of_bank }}</td></tr>
+                        <tr><th>Account Type</th><td>{{ bank_info.account_type }}</td></tr>
+                        <tr><th>Account Number</th><td>{{ bank_info.account_number }}</td></tr>
+                        <tr><th>IFSC Code</th><td>{{ bank_info.ifsc_code }}</td></tr>
+                        <tr><th>Branch</th><td>{{ bank_info.branch }}</td></tr>
+                        <tr><th>Branch Address</th><td>{{ bank_info.branch_address }}</td></tr>
+                        <tr><th>Branch City</th><td>{{ bank_info.branch_city }}</td></tr>
+                        <tr><th>Branch State</th><td>{{ bank_info.branch_state }}</td></tr>
+                        <tr><th>Branch Zip Code</th><td>{{ bank_info.branch_zip_code }}</td></tr>
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-data">No bank account information submitted yet.</div>
+            {% endif %}
+        </div>
+
+        <form method="post" action="{% url 'page_seven' %}">
+            {% csrf_token %}
+            <input type="hidden" name="first_name" value="{{ personal_info.first_name|default:'' }}">
+            <input type="hidden" name="last_name" value="{{ personal_info.last_name|default:'' }}">
+            <input type="hidden" name="fathers_first_name" value="{{ personal_info.fathers_first_name|default:'' }}">
+            <input type="hidden" name="fathers_last_name" value="{{ personal_info.fathers_last_name|default:'' }}">
+            <input type="hidden" name="mothers_first_name" value="{{ personal_info.mothers_first_name|default:'' }}">
+            <input type="hidden" name="mothers_last_name" value="{{ personal_info.mothers_last_name|default:'' }}">
+            <input type="hidden" name="date_of_birth" value="{{ personal_info.date_of_birth|default:'' }}">
+            <input type="hidden" name="gender" value="{{ personal_info.gender|default:'' }}">
+            <input type="hidden" name="residential_address" value="{{ personal_info.residential_address|default:'' }}">
+            <input type="hidden" name="city" value="{{ personal_info.city|default:'' }}">
+            <input type="hidden" name="state" value="{{ personal_info.state|default:'' }}">
+            <input type="hidden" name="zip_code" value="{{ personal_info.zip_code|default:'' }}">
+            <input type="hidden" name="region" value="{{ personal_info.region|default:'' }}">
+            <input type="hidden" name="phone" value="{{ bank_info.phone|default:'' }}">
+            <input type="hidden" name="email" value="{{ bank_info.email|default:'' }}">
+            <input type="hidden" name="name_of_bank" value="{{ bank_info.name_of_bank|default:'' }}">
+            <input type="hidden" name="account_type" value="{{ bank_info.account_type|default:'' }}">
+            <input type="hidden" name="account_number" value="{{ bank_info.account_number|default:'' }}">
+            <input type="hidden" name="ifsc_code" value="{{ bank_info.ifsc_code|default:'' }}">
+            <input type="hidden" name="branch" value="{{ bank_info.branch|default:'' }}">
+            <input type="hidden" name="branch_address" value="{{ bank_info.branch_address|default:'' }}">
+            <input type="hidden" name="branch_city" value="{{ bank_info.branch_city|default:'' }}">
+            <input type="hidden" name="branch_state" value="{{ bank_info.branch_state|default:'' }}">
+            <input type="hidden" name="branch_zip_code" value="{{ bank_info.branch_zip_code|default:'' }}">
+            <div class="back-links">
+                <button type="submit" class="submit-button">Submit</button>
+                <a href="{% url 'home' %}">Back to Home</a>
+                <a href="{% url 'page_five' %}">Edit Personal Info</a>
+                <a href="{% url 'page_six' %}">Edit Bank Info</a>
+            </div>
+        </form>
+    </div>
+    <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:30px 0 20px;">
+        <a href="{% url 'home' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">1</a>
+        <a href="{% url 'page_two' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">2</a>
+        <a href="{% url 'page_three' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">3</a>
+        <a href="{% url 'page_four' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">4</a>
+        <a href="{% url 'page_five' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">5</a>
+        <a href="{% url 'page_six' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">6</a>
+        <a href="{% url 'page_seven' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">7</a>
+        <a href="{% url 'page_eight' %}" style="padding:8px 12px; border:1px solid #333; border-radius:5px; text-decoration:none; color:#111;">8</a>
+    </div>
+</body>
+</html>
