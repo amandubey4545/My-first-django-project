@@ -1,8 +1,38 @@
+from datetime import date, datetime
+
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
 from .models import PersonalInformation, BankAccountInformation
 
 # Create your views here.
+
+
+def normalize_date(value):
+    if value is None:
+        return None
+
+    if isinstance(value, datetime):
+        return value.date()
+
+    if isinstance(value, date):
+        return value
+
+    if isinstance(value, str):
+        value = value.strip()
+        if not value:
+            return None
+
+        for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%m/%d/%Y", "%m-%d-%Y"):
+            try:
+                return datetime.strptime(value, fmt).date()
+            except ValueError:
+                continue
+
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            return None
+
+    return None
 
 def home(request):
     return render(request,'index.html')
@@ -20,11 +50,19 @@ def page_five(request):
     if request.method == "POST":
         return redirect('page_six')
 
+    request.session.pop('pending_personal_data', None)
+    request.session.pop('pending_bank_data', None)
+    request.session.pop('latest_submission_personal_data', None)
+    request.session.pop('latest_submission_bank_data', None)
     return render(request, 'index5.html')
 
 
 def page_six(request):
     if request.method == "POST":
+        personal_date = normalize_date(request.POST.get('date_of_birth'))
+        if personal_date is not None:
+            personal_date = personal_date.isoformat()
+
         request.session['pending_personal_data'] = {
             'first_name': request.POST.get('first_name'),
             'last_name': request.POST.get('last_name'),
@@ -32,7 +70,7 @@ def page_six(request):
             'fathers_last_name': request.POST.get('fathers_last_name'),
             'mothers_first_name': request.POST.get('mothers_first_name'),
             'mothers_last_name': request.POST.get('mothers_last_name'),
-            'date_of_birth': request.POST.get('date_of_birth'),
+            'date_of_birth': personal_date,
             'gender': request.POST.get('gender'),
             'residential_address': request.POST.get('residential_address'),
             'city': request.POST.get('city'),
@@ -40,6 +78,11 @@ def page_six(request):
             'zip_code': request.POST.get('zip_code'),
             'region': request.POST.get('region'),
         }
+
+        bank_date = normalize_date(request.POST.get('date_of_birth'))
+        if bank_date is not None:
+            bank_date = bank_date.isoformat()
+
         request.session['pending_bank_data'] = {
             'first_name': request.POST.get('first_name'),
             'last_name': request.POST.get('last_name'),
@@ -47,7 +90,7 @@ def page_six(request):
             'fathers_last_name': request.POST.get('fathers_last_name'),
             'mothers_first_name': request.POST.get('mothers_first_name'),
             'mothers_last_name': request.POST.get('mothers_last_name'),
-            'date_of_birth': request.POST.get('date_of_birth'),
+            'date_of_birth': bank_date,
             'gender': request.POST.get('gender'),
             'residential_address': request.POST.get('residential_address'),
             'city': request.POST.get('city'),
@@ -112,6 +155,13 @@ def page_seven(request):
             'branch_state': request.POST.get('branch_state'),
             'branch_zip_code': request.POST.get('branch_zip_code'),
         }
+
+        personal_date = normalize_date(personal_data['date_of_birth'])
+        bank_date = normalize_date(bank_data['date_of_birth'])
+
+        if personal_date is None or bank_date is None:
+            return redirect('page_six')
+
         PersonalInformation.objects.create(
             first_name=personal_data['first_name'],
             last_name=personal_data['last_name'],
@@ -119,7 +169,7 @@ def page_seven(request):
             fathers_last_name=personal_data['fathers_last_name'],
             mothers_first_name=personal_data['mothers_first_name'],
             mothers_last_name=personal_data['mothers_last_name'],
-            date_of_birth=personal_data['date_of_birth'],
+            date_of_birth=personal_date,
             gender=personal_data['gender'],
             residential_address=personal_data['residential_address'],
             city=personal_data['city'],
@@ -134,7 +184,7 @@ def page_seven(request):
             fathers_last_name=bank_data['fathers_last_name'],
             mothers_first_name=bank_data['mothers_first_name'],
             mothers_last_name=bank_data['mothers_last_name'],
-            date_of_birth=bank_data['date_of_birth'],
+            date_of_birth=bank_date,
             gender=bank_data['gender'],
             residential_address=bank_data['residential_address'],
             city=bank_data['city'],
@@ -160,10 +210,7 @@ def page_seven(request):
     bank_info = request.session.get('pending_bank_data')
 
     if personal_info is None or bank_info is None:
-        personal_info = PersonalInformation.objects.order_by('-id').first()
-        bank_info = BankAccountInformation.objects.order_by('-id').first()
-        if personal_info is None or bank_info is None:
-            return redirect('page_six')
+        return redirect('page_six')
 
     return render(request, 'index7.html', {
         'personal_info': personal_info,
